@@ -1,0 +1,3 @@
+# Embed LanguageTool as an in-process library
+
+We need grammar checking for en/de/fr behind a Spring Boot HTTP API. Considered running the official `languagetool-server.jar` as a sidecar process (proxy in front of it) or forwarding requests to the public languagetool.org API. Chose to embed LanguageTool directly as Java library dependencies (`languagetool-core` + `language-en`/`language-de`/`language-fr`) inside the Spring Boot process, invoked via `JLanguageTool` from application code. This keeps deployment to a single artifact and gives direct access to the checking pipeline for the customization planned in a future iteration (custom rules, filtering, etc.), which a sidecar or remote proxy would make harder to reach.
